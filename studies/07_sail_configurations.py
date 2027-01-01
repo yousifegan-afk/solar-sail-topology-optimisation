@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Lesson 07 - Exploring unconventional sail configurations
+# # Study 07 - Exploring unconventional sail configurations
 #
 # Now the domain shape itself is a design decision. Classic sails are square
 # (4 booms) - but hexagonal, triangular and near-circular sails trade boom count,
@@ -57,14 +57,14 @@ fig.savefig(OUT / "07_configurations.png", dpi=150)
 plt.show()
 
 # %% [markdown]
-# ## Where to go from here (your project)
-# * Copy lessons/08_my_sail_template.py and invent: spiral/heliogyro blades,
+# ## Further work
+# * Further domains (see 08_petal_sail.py for a custom one): spiral/heliogyro blades,
 #   multi-hub sails, sails with cut-outs for reflectivity-control panels,
 #   non-convex (star) domains, or segmented sails with several attachment rings.
-# * Add physics, in roughly this order of value:
+# * Physics to add, in roughly this order of value:
 #     1. Out-of-plane SRP load -> plate/shell elements (bending of the frame)
 #     2. Linear buckling constraint (eigenvalue problem of K + lambda K_G)
 #     3. Thermal load case (sail sees ~100+ K gradients entering eclipse)
 #     4. Eigenfrequency constraint (attitude control bandwidth)
 #     5. Design-dependent loads: spinning sails (centrifugal body force)
-# * Replace OC with MMA (Svanberg 1987) once you have more than one constraint.
+# * Replace OC with MMA (Svanberg 1987) once there is more than one constraint.

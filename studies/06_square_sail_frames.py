@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Lesson 06 - Optimising the support structure of a square solar sail
+# # Study 06 - Optimising the support structure of a square solar sail
 #
 # Design domain: the plane of a square sail. Black = structure (booms, frame),
 # white = membrane only (no structural stiffness in this model).
@@ -7,7 +7,7 @@
 #   * membrane pretension pulls the attachment points inward
 #   * optional attitude-control TORQUE case (e.g. tip vanes / sail shift)
 #
-# Questions to answer by running it:
+# Questions this study answers:
 #   1. With corner attachment and tension only, do we rediscover diagonal booms?
 #   2. What does adding torque do? Does C4 symmetry give a "pinwheel"?
 #   3. What if the membrane is tensioned along its edges instead (frame sail)?
@@ -49,26 +49,19 @@ fig.savefig(OUT / "06_square_sail_frames.png", dpi=150)
 plt.show()
 
 # %% [markdown]
-# ## Interpreting the results (do this before moving on!)
-# * "Corners, tension" probably did NOT give you diagonal booms - you get a
+# ## Findings
+# * "Corners, tension" does not produce diagonal booms. It produces a
 #   closed compression ring that never touches the hub. Why? Four equal inward
 #   forces are SELF-EQUILIBRATED: the hub needs to react nothing, so connecting
 #   to it is wasted material. Real sails need hub connections because of the
-#   other load cases (torque, shear, asymmetric billowing). Lesson: your load
-#   cases define your design - a missing load case = a missing member.
+#   other load cases (torque, shear, asymmetric billowing). The load cases define
+#   the design: a missing load case means a missing member.
 # * Compliance values are only comparable between designs with the SAME loads.
 # * Compression members here would buckle in reality. Thin booms in compression
-#   are THE critical failure mode of sails - our model is blind to it.
+#   are THE critical failure mode of sails, and this model does not capture it.
 #   Corners-tension designs are pure compression struts; edge designs use
-#   arches + ties. Which would you trust more after adding buckling?
+#   arches + ties, which should fare better once buckling is added.
 # * Mass: if the domain is a 30 m sail and the "structure" is a 50 um CFRP
 #   laminate (1600 kg/m^3), structural mass =
 #   res.xPhys.mean() * 900 m^2 * 50e-6 m * 1600 kg/m^3.
-#   Compute it, plug into sail.characteristic_acceleration, compare with booms.
-#
-# ## Exercises
-# 1. Sweep the volume fraction from 0.04 to 0.2. Plot compliance x volume (a mass-normalised
-#    stiffness metric) vs volume.
-# 2. Change load_weights for the torque case to 0.2 and 5. Watch the topology move.
-# 3. Turn off symmetry (symmetry=None). Does the optimiser break symmetry? Why
-#    might an asymmetric design ever be better?
+#   sail.characteristic_acceleration turns that into a mission figure of merit.

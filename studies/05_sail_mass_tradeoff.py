@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Lesson 05 - Solar sail physics: why structural mass is everything
+# # Study 05 - Solar sail physics: why structural mass is everything
 #
 # A perfectly reflecting sail facing the Sun at 1 AU feels pressure 2P, with
 # P = S/c ~ 4.54e-6 N/m^2. That is ~9 micro-newtons per square metre.
@@ -57,15 +57,3 @@ for a in ax:
 fig.tight_layout()
 fig.savefig(OUT / "05_sail_tradeoff.png", dpi=150)
 plt.show()
-
-# %% [markdown]
-# ## Exercises
-# 1. With constant boom linear density, a_c keeps rising with size. What value
-#    does it approach as L -> infinity, and what sets that limit?
-# 2. A real boom's linear density must grow with length to avoid Euler buckling
-#    under membrane tension: P_cr = pi^2 E I / (K L)^2. Make lambda ~ L^2 and redo.
-#    Now is there an optimal sail size? This is why boom STRUCTURAL EFFICIENCY
-#    (stiffness per unit mass) is what we optimise from lesson 06 on.
-# 3. Membrane pretension: the film must be tensioned to stay flat (order
-#    ~1-10 N per edge for a 10s-of-metres sail). That tension is the dominant
-#    load path into the booms - it is the load case we will optimise in Lesson 06.

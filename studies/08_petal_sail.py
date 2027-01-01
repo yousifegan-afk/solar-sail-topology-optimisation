@@ -1,10 +1,10 @@
 # %% [markdown]
-# # Lesson 08 - Your own sail configuration (template)
+# # Study 08 - Custom domain: four-petal sail
 #
-# Copy this file to projects/<name>.py and build anything you can describe
-# with masks and load vectors. Below: a "four-petal" sail - a square domain with
+# Any domain that can be described with masks and load vectors can be set up
+# this way. Here: a "four-petal" sail - a square domain with
 # circular cut-outs between the petals, membrane attached at four petal tips
-# and at four mid-edge points. Change everything.
+# and at four mid-edge points.
 #
 # Recipe:
 #   1. Mesh(nelx, nely)                         - the design domain
@@ -58,5 +58,5 @@ fig, axs = plt.subplots(1, 2, figsize=(10, 5))
 show_loads(mesh, prob, ax=show(mesh, cutouts * 0.15 + (hub | pads), ax=axs[0], title="Setup"))
 show(mesh, res.xPhys, ax=axs[1], title=f"c = {res.compliance[-1]:.3g}")
 fig.tight_layout()
-fig.savefig(OUT / "08_my_sail.png", dpi=150)
+fig.savefig(OUT / "08_petal_sail.png", dpi=150)
 plt.show()

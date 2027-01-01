@@ -1,11 +1,10 @@
 # %% [markdown]
-# # Lesson 01 - The finite element model under every topology optimiser
+# # Study 01 - The finite element model under every topology optimiser
 #
-# Topology optimisation is "FEA in a loop". Before optimising anything, make
-# sure you trust the analysis. Here we model a cantilever (L = 8, H = 1) with
+# Topology optimisation is "FEA in a loop", so the analysis is verified first. Here we model a cantilever (L = 8, H = 1) with
 # Q4 plane-stress elements and compare the tip deflection with beam theory.
 #
-# Things to notice:
+# Observations:
 # * K u = f, assembled from one 8x8 element matrix k0 scaled per element.
 #   In SIMP each element's stiffness is E(x_e) * k0, so assembly is cheap.
 # * Full-integration Q4 elements are too stiff in bending ("shear locking")
@@ -66,13 +65,3 @@ axs[1].set_aspect("equal"); axs[1].set_title("Deformed shape (scaled)")
 fig.tight_layout()
 fig.savefig(OUT / "01_cantilever.png", dpi=150)
 plt.show()
-
-# %% [markdown]
-# ## Exercises
-# 1. Why does k0 have exactly three zero eigenvalues? What happens to K if you
-#    forget to fix any dofs?
-# 2. Replace the clamp with a pin at the top-left node and a roller below it.
-#    How much does the tip deflection change and why?
-# 3. Set x_e = 0.5 everywhere. With SIMP (penal = 3) the stiffness is 0.125 E,
-#    not 0.5 E. Predict the tip deflection, then check it.  This is the whole
-#    trick of SIMP: intermediate densities are uneconomical.

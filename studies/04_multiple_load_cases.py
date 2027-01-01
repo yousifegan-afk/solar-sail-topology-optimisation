@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Lesson 04 - Multiple load cases (why space structures need them)
+# # Study 04 - Multiple load cases (why space structures need them)
 #
 # A spacecraft structure never sees one load. A sail frame sees membrane
 # pretension, attitude-control torques, thermal gradients, deployment loads...
@@ -49,10 +49,3 @@ for name, r in [("combined-load design", ra), ("multi-load design", rb)]:
     c = [float(pb.loads[k] @ U[:, k]) for k in range(2)]
     print(f"{name:22s}: compliance under F1 alone = {c[0]:10.2f}, F2 alone = {c[1]:10.2f}")
 plt.show()
-
-# %% [markdown]
-# ## Exercises
-# 1. Change load_weights=[1, 0.2]. How does the design bias?
-# 2. Minimising the weighted sum is not the same as minimising the WORST case.
-#    Research "min-max compliance" or the bound formulation (Bendsoe & Sigmund
-#    section 1.5) - you will need MMA instead of OC to solve it.

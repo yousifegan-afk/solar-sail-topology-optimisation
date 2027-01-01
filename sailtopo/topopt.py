@@ -1,9 +1,9 @@
 """
-Minimal, readable 2D topology optimisation (SIMP) for learning.
+Compact 2D topology optimisation (SIMP).
 
 Based on the logic of Andreassen et al. (2011) "Efficient topology optimization
 in MATLAB using 88 lines of code", rewritten in Python with a small API so the
-lessons can set up arbitrary domains, loads, passive regions and symmetry.
+studies can set up arbitrary domains, loads, passive regions and symmetry.
 
 Conventions
 -----------

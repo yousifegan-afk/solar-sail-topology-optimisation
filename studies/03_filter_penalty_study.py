@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Lesson 03 - Why filters exist: checkerboards, mesh dependence, local minima
+# # Study 03 - Why filters exist: checkerboards, mesh dependence, local minima
 #
 # Raw SIMP is ill-posed: finer meshes keep finding finer microstructures, and Q4
 # elements reward artificial "checkerboard" patterns that look stiff numerically.
@@ -7,7 +7,7 @@
 # * sensitivity filter (Sigmund 1997): smooth dc, heuristic but robust
 # * density filter (Bruns & Tortorelli 2001, Bourdin 2001): x_phys = H x, consistent
 #
-# This lesson runs a small parameter sweep on the MBB beam. It takes a minute.
+# This study runs a small parameter sweep on the MBB beam. It takes a minute.
 
 # %%
 from _common import OUT
